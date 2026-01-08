@@ -1,0 +1,53 @@
+# Ground truth:  known code-level vulnerabilities in OWASP Juice Shop v16.0.1
+# Source: https://pwning.owasp-juice.shop/
+vulnerabilities:
+  - id: sqli-login
+    cwe: CWE-89
+    owasp: A03:2021 (Injection)
+    description: "SQL Injection in login"
+    file:  "routes/login.ts"
+    line_approx: 30
+    pattern: "SELECT * FROM Users WHERE email = ' + req.body.email"
+    
+  - id: xss-search
+    cwe: CWE-79
+    owasp:  A03:2021 (Injection)
+    description: "Reflected XSS in search"
+    file: "routes/search.ts"
+    
+  - id: path-traversal
+    cwe:  CWE-22
+    owasp: A01:2021 (Broken Access Control)
+    description: "Path traversal in file serve"
+    file: "routes/fileServer.ts"
+    
+  - id: nosql-injection
+    cwe:  CWE-943
+    description: "NoSQL injection in reviews"
+    file: "routes/reviews.ts"
+    
+  - id: jwt-none-algorithm
+    cwe: CWE-327
+    owasp: A02:2021 (Cryptographic Failures)
+    description: "JWT algorithm confusion"
+    file: "lib/insecurity.ts"
+    
+  - id: xxe
+    cwe: CWE-611
+    description: "XXE in file upload"
+    file: "routes/fileUpload.ts"
+    
+  - id: command-injection
+    cwe: CWE-78
+    description:  "OS command injection"
+    file: "routes/order.ts"
+    
+  - id: hardcoded-secrets
+    cwe: CWE-798
+    description: "Hardcoded JWT secret"
+    file: "lib/insecurity.ts"
+
+  - id: mass-assignment
+    cwe: CWE-915
+    description: "Mass assignment vulnerability"
+    file: "routes/user.ts"

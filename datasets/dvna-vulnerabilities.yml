@@ -1,0 +1,49 @@
+# Ground truth: known vulnerabilities in DVNA
+# Source: https://github.com/appsecco/dvna
+vulnerabilities:
+  - id: sqli
+    cwe: CWE-89
+    description: "SQL Injection"
+    file: "core/appHandler.js"
+    line_approx:  26
+    
+  - id: nosql-injection
+    cwe: CWE-943
+    description: "NoSQL Injection"
+    file: "core/authHandler.js"
+    
+  - id: cmd-injection
+    cwe: CWE-78
+    description:  "Command Injection"
+    file: "core/appHandler.js"
+    line_approx: 53
+    
+  - id: xss-reflected
+    cwe: CWE-79
+    description: "Reflected XSS"
+    file: "core/appHandler.js"
+    
+  - id: path-traversal
+    cwe: CWE-22
+    description: "Path Traversal"
+    file: "core/appHandler.js"
+    
+  - id: xxe
+    cwe: CWE-611
+    description: "XML External Entity"
+    file: "core/appHandler.js"
+    
+  - id: ssrf
+    cwe: CWE-918
+    description: "Server Side Request Forgery"
+    file: "core/appHandler.js"
+    
+  - id:  insecure-deserialization
+    cwe: CWE-502
+    description:  "Insecure Deserialization"
+    file: "core/appHandler.js"
+    
+  - id: regex-dos
+    cwe: CWE-1333
+    description: "ReDoS via unsafe regex"
+    file: "core/appHandler.js"
